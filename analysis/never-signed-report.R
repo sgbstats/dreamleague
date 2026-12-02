@@ -1,5 +1,6 @@
-source("R/wengerboys-lib.R")
-source("R/supabase-storage.R")
+workflow_dir <- if (dir.exists("R/workflow")) "R/workflow" else "R"
+source(file.path(workflow_dir, "wengerboys-lib.R"))
+source(file.path(workflow_dir, "supabase-storage.R"))
 
 never_signed_candidates <- function(stored, dl, league92) {
   taken_ids <- wb_taken_ids(dl)

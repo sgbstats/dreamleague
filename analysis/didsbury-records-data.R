@@ -282,7 +282,8 @@ dr_bundle <- function(path = Sys.getenv("WENGERBOYS_BUNDLE_PATH", ""),
     load(path, envir = env)
   } else {
     if (!nzchar(url)) {
-      source("R/supabase-storage.R", local = TRUE)
+      workflow_dir <- if (dir.exists("R/workflow")) "R/workflow" else "R"
+      source(file.path(workflow_dir, "supabase-storage.R"), local = TRUE)
       config <- supabase_storage_config()
       url <- supabase_object_url(config, "dreamleague/data.RDa")
       response <- tryCatch(httr::GET(url, httr::add_headers(.headers = supabase_storage_headers(config)),
