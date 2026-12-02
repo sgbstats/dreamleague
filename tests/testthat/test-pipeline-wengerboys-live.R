@@ -3,7 +3,7 @@ test_that("player report section runs live and prints matches and club mismatche
 
   root <- normalizePath(file.path("..", ".."))
   withr::local_dir(root)
-  source("R/wengerboys-weekly.R", local = TRUE)
+  source("R/workflow/wengerboys-weekly.R", local = TRUE)
 
   probe <- sb_get_html("/players/player.sd?player_id=55425&season_id=159")
   skip_if(is.na(probe), "Soccerbase is not reachable")

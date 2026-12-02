@@ -1,4 +1,4 @@
-source(file.path("..", "..", "R", "validate-dreamleague-data.R"))
+source(file.path("..", "..", "R", "workflow", "validate-dreamleague-data.R"))
 
 bundle_under_test <- getOption("dreamleague.test_bundle", NULL)
 

@@ -3,8 +3,8 @@ suppressPackageStartupMessages({
   library(readxl)
 })
 
-source("R/dl-preprocessing-fast.R")
-source("R/dl-file-pull.R")
+source("R/workflow/dl-preprocessing-fast.R")
+source("R/workflow/dl-file-pull.R")
 source("dreamleague/google-credentials.R")
 
 run_file_check <- function(local_test = FALSE) {

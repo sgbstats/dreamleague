@@ -1,4 +1,4 @@
-source(file.path("..", "..", "R", "supabase-storage.R"))
+source(file.path("..", "..", "R", "workflow", "supabase-storage.R"))
 
 test_that("Supabase configuration validates required values", {
   expect_error(

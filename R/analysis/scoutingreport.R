@@ -140,7 +140,7 @@ tictoc::toc()
 
 save(player_id_scout, file = "data/scouting/scoutingdata.RDa")
 
-source("R/dl-preprocessing-fast.R")
+source("R/workflow/dl-preprocessing-fast.R")
 team_id$SBgoals <- NA_integer_
 team_id$SBapp <- NA_integer_
 team_updates <- furrr::future_map_dfr(1:nrow(team_id), .f = function(i) {

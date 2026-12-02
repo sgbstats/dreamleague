@@ -16,24 +16,25 @@ app_runtime_patterns <- c(
 test_set_patterns <- list(
   app = app_runtime_patterns,
   pipeline = c(
-    "^R/(dl-|validate-dreamleague-data|scoutingreport)",
+    "^R/workflow/(dl-|validate-dreamleague-data)",
+    "^R/analysis/scoutingreport\\.R$",
     "^dreamleague/google-credentials\\.R$",
     "^data/[^/]+\\.csv$",
     "^\\.github/workflows/dl-preprocessing\\.yml$"
   ),
   wengerboys = c(
-    "^R/wengerboys-",
+    "^R/workflow/wengerboys-",
     "^data/league92_clubs\\.csv$",
     "^\\.github/workflows/wengerboys-weekly\\.yml$",
     "^tests/testthat/fixtures/"
   ),
   storage = c(
-    "^R/supabase-storage\\.R$",
+    "^R/workflow/supabase-storage\\.R$",
     "^dreamleague/(supabase-storage|app)\\.R$"
   ),
   benchmarks = c(
-    "^R/benchmark-",
-    "^R/(dl-file-pull|supabase-storage)\\.R$"
+    "^R/analysis/benchmark-",
+    "^R/workflow/(dl-file-pull|supabase-storage)\\.R$"
   ),
   ci = c(
     "^\\.github/scripts/",
@@ -47,7 +48,7 @@ test_set_patterns <- list(
   ),
   supabase = c(
     "^dreamleague/(app|supabase-storage)\\.R$",
-    "^R/supabase-storage\\.R$",
+    "^R/workflow/supabase-storage\\.R$",
     "^tests/testthat/test-(pipeline-supabase-storage|shared-supabase-roundtrip)\\.R$"
   )
 )
@@ -72,7 +73,7 @@ select_test_sets <- function(paths) {
       any(grepl(test_area_filters[[area]], changed_tests))
   }, logical(1))]
   # Shared upload helpers are consumed by preprocessing and the weekly report.
-  if ("R/supabase-storage.R" %in% paths) {
+  if ("R/workflow/supabase-storage.R" %in% paths) {
     areas <- union(areas, c("pipeline", "wengerboys"))
   }
   known <- unlist(test_set_patterns[names(test_area_filters)], use.names = FALSE)
