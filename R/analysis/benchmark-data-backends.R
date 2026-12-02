@@ -40,7 +40,7 @@ benchmark_data_backend <- function(name, fetch_bundle, iteration) {
 }
 
 make_drive_bundle_fetcher <- function() {
-  source("R/dl-file-pull.R")
+  source("R/workflow/dl-file-pull.R")
   try_drive_auth()
 
   function(destination) {

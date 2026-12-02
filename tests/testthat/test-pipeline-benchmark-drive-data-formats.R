@@ -1,4 +1,4 @@
-source(file.path("..", "..", "R", "benchmark-drive-data-formats.R"))
+source(file.path("..", "..", "R", "analysis", "benchmark-drive-data-formats.R"))
 
 make_benchmark_bundle <- function() {
   list(

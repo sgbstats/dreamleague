@@ -1,5 +1,5 @@
-source(file.path("..", "..", "R", "supabase-storage.R"))
-source(file.path("..", "..", "R", "benchmark-data-backends.R"))
+source(file.path("..", "..", "R", "workflow", "supabase-storage.R"))
+source(file.path("..", "..", "R", "analysis", "benchmark-data-backends.R"))
 
 test_that("Supabase qualifies when faster with no additional failures", {
   results <- data.frame(

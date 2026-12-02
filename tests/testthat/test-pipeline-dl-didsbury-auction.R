@@ -2,7 +2,7 @@ root <- normalizePath(file.path("..", ".."))
 withr::local_dir(root)
 
 auction_env <- new.env(parent = globalenv())
-sys.source("R/didsbury-auction-report.R", envir = auction_env)
+sys.source("R/analysis/didsbury-auction-report.R", envir = auction_env)
 
 auction_players <- function() {
   data.frame(

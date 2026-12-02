@@ -1,4 +1,4 @@
-source(file.path("..", "..", "R", "dl-file-pull.R"))
+source(file.path("..", "..", "R", "workflow", "dl-file-pull.R"))
 
 remote_xlsx_listing <- function(name) {
   data.frame(

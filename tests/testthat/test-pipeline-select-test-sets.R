@@ -20,27 +20,27 @@ test_that("app changes run only app tests", {
 })
 
 test_that("pipeline changes run only pipeline tests", {
-  expect_identical(select_test_sets("R/wengerboys-lib.R")$tests, "wengerboys")
+  expect_identical(select_test_sets("R/workflow/wengerboys-lib.R")$tests, "wengerboys")
   expect_identical(select_test_sets(".github/workflows/dl-preprocessing.yml")$tests, "pipeline")
   expect_identical(select_test_sets("data/league92_clubs.csv")$tests, "pipeline,wengerboys")
   expect_identical(select_test_sets("tests/testthat/fixtures/player_page.html")$tests, "wengerboys")
-  expect_false(select_test_sets("R/wengerboys-lib.R")$supabase)
-  expect_false(select_test_sets("R/wengerboys-lib.R")$app)
+  expect_false(select_test_sets("R/workflow/wengerboys-lib.R")$supabase)
+  expect_false(select_test_sets("R/workflow/wengerboys-lib.R")$app)
 })
 
 test_that("Supabase code triggers its tests and dependent areas", {
-  expect_true(select_test_sets("R/supabase-storage.R")$supabase)
+  expect_true(select_test_sets("R/workflow/supabase-storage.R")$supabase)
   expect_identical(
-    select_test_sets("R/supabase-storage.R")$tests,
+    select_test_sets("R/workflow/supabase-storage.R")$tests,
     "pipeline,wengerboys,storage,benchmarks"
   )
-  expect_false(select_test_sets("R/supabase-storage.R")$app)
+  expect_false(select_test_sets("R/workflow/supabase-storage.R")$app)
   expect_false(select_test_sets(".github/workflows/ci-cd.yml")$supabase)
 })
 
 test_that("mixed changes combine only affected areas", {
   expect_identical(
-    select_test_sets(c("dreamleague/app.R", "R/dl-file-pull.R"))$tests,
+    select_test_sets(c("dreamleague/app.R", "R/workflow/dl-file-pull.R"))$tests,
     "app,pipeline,storage,benchmarks"
   )
   expect_identical(select_test_sets("tests/testthat/test-shared-supabase-roundtrip.R")$tests, "app,storage")
@@ -64,9 +64,9 @@ test_that("area tags select tests without promoting test-only changes", {
     expect_contains(strsplit(selected$tests, ",", fixed = TRUE)[[1]], area)
     expect_false(selected$app)
   }
-  expect_identical(select_test_sets("R/benchmark-drive-data-formats.R")$tests, "benchmarks")
+  expect_identical(select_test_sets("R/analysis/benchmark-drive-data-formats.R")$tests, "benchmarks")
   expect_identical(select_test_sets(".github/workflows/ci-cd.yml")$tests, "ci")
-  expect_identical(select_test_sets("R\\wengerboys-lib.R")$tests, "wengerboys")
+  expect_identical(select_test_sets("R\\workflow\\wengerboys-lib.R")$tests, "wengerboys")
   expect_error(select_test_sets("tests/testthat/test-untagged.R"), "no registered area")
 })
 
