@@ -99,6 +99,40 @@ does not list exactly 92 clubs.
   `WENGERBOYS_DRY_RUN=true` and optionally `WENGERBOYS_SCOUT_LIMIT=40`, then run
   `Rscript R/workflow/wengerboys-weekly.R`.
 
+### Never-signed scouting report
+
+Run `Rscript analysis/never-signed-report.R` from the repository root to print a
+starting XI and a bench with one player per position. Outfield players are
+excluded if recorded on a team in either league at any time during the season.
+Goalkeepers represent clubs currently available in Didsbury, excluding
+Huddersfield, and are ranked by fewest goals conceded.
+
+The script uses the same Soccerbase season, competitions, player IDs, and
+goals/appearances ranking as the Wenger Boys report. It scans every candidate
+and can take a while. It requires `SUPABASE_API_KEY`, or set
+`WENGERBOYS_BUNDLE_PATH` to an existing data bundle. Set
+`WENGERBOYS_SEASON_ID` when using a different Soccerbase season and update
+`data/ids.RDa` and `data/league92_clubs.csv` for that season. The report
+depends on the completeness and freshness of those files and the bundle.
+
+### Didsbury scoring records
+
+Run `Rscript analysis/didsbury-records.R` from the repository root to regenerate
+`analysis/didsbury-records.csv`. The script compares rolling seven-day and
+Friday-to-Monday periods for net score, goals scored, goals conceded and
+different scorers. It lists all ties and counts each scorer once per team and
+period. For each metric and team, overlapping seven-day ties retain only the
+earliest period. It applies the existing purchase-exclusive and sale-inclusive
+transfer dates.
+
+The script prints player and goalkeeper matching counts, date coverage and
+disagreements, and excludes periods it cannot verify. It uses historical
+workbooks, ID lists and Git snapshots, and scrapes Soccerbase to reconstruct
+daily scores. The current season requires `SUPABASE_API_KEY` or a local bundle
+specified by `WENGERBOYS_BUNDLE_PATH`. A full run may take a long time and
+requires network access. Records cover only the included dates, not necessarily
+every Didsbury season.
+
 ## Didsbury auction team report
 
 Run `Rscript R/analysis/didsbury-auction-report.R` to create `auction-report/report.html`
