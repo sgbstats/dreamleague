@@ -1,4 +1,4 @@
-source(file.path("..", "..", "R", "wengerboys-lib.R"))
+source(file.path("..", "..", "R", "workflow", "wengerboys-lib.R"))
 
 fixture <- function(name) {
   paste(readLines(file.path("fixtures", name), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
@@ -176,7 +176,7 @@ test_that("weekly report pipeline carries a dismissal through to both emails", {
   root <- normalizePath(file.path("..", ".."))
   withr::local_dir(root)
   env <- new.env(parent = globalenv())
-  sys.source("R/wengerboys-weekly.R", envir = env)
+  sys.source("R/workflow/wengerboys-weekly.R", envir = env)
   env$sb_get_html <- function(path, ...) {
     if (grepl("/players/", path, fixed = TRUE)) return(as.character(player_html))
     if (grepl("lineup_bubble", path, fixed = TRUE)) return(lineup_html)

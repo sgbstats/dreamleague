@@ -15,11 +15,12 @@ source_functions_only <- function(path, envir = new.env(parent = globalenv())) {
   envir
 }
 
-pull_env <- source_functions_only(file.path("..", "..", "R", "dl-file-pull.R"))
+pull_env <- source_functions_only(file.path("..", "..", "R", "workflow", "dl-file-pull.R"))
 run_env <- source_functions_only(file.path(
   "..",
   "..",
   "R",
+  "workflow",
   "dl-preprocessing-run.R"
 ))
 run_env$shared_drive_path <- NULL
@@ -27,18 +28,21 @@ file_check_env <- source_functions_only(file.path(
   "..",
   "..",
   "R",
+  "workflow",
   "dl-file-check.R"
 ))
 fast_env <- source_functions_only(file.path(
   "..",
   "..",
   "R",
+  "workflow",
   "dl-preprocessing-fast.R"
 ))
 slow_env <- source_functions_only(file.path(
   "..",
   "..",
   "R",
+  "workflow",
   "dl-preprocessing-slow.R"
 ))
 
@@ -123,7 +127,7 @@ test_that("remote xlsx refresh selects the newest matching file", {
 })
 
 test_that("Drive discovery includes numbered copies in both search and shared-drive listings", {
-  env <- source_functions_only(file.path("..", "..", "R", "dl-file-pull.R"))
+  env <- source_functions_only(file.path("..", "..", "R", "workflow", "dl-file-pull.R"))
   listing <- data.frame(name = c("DL26-27.xlsx", "DL26-27 (1).xlsx", "DL25-26.xlsx"))
   search_pattern <- NULL
   testthat::local_mocked_bindings(
@@ -208,7 +212,7 @@ test_that("file check exposes a callable checker without running it on source", 
 })
 
 test_that("file checking authenticates before attempting remote workbook reads", {
-  env <- source_functions_only(file.path("..", "..", "R", "dl-file-check.R"))
+  env <- source_functions_only(file.path("..", "..", "R", "workflow", "dl-file-check.R"))
   auth_path <- withr::local_tempfile(fileext = ".json")
   writeLines("test metadata", auth_path)
   env$initialize_google_credentials <- function(default_path) {
@@ -225,7 +229,7 @@ test_that("file checking authenticates before attempting remote workbook reads",
 })
 
 test_that("both workbooks are acquired before any preprocessing and actions force remote input", {
-  script <- readLines(file.path("..", "..", "R", "dl-preprocessing-run.R"))
+  script <- readLines(file.path("..", "..", "R", "workflow", "dl-preprocessing-run.R"))
   acquisitions <- grep("<- refresh_remote_xlsx", script, fixed = TRUE)
   first_processing <- grep("readxl::read_excel", script, fixed = TRUE)[[1]]
   expect_length(acquisitions, 2)
@@ -233,5 +237,5 @@ test_that("both workbooks are acquired before any preprocessing and actions forc
   expect_true(any(grepl("if (local_test)", script, fixed = TRUE)))
   expect_true(any(grepl("remote publication is disabled", script, fixed = TRUE)))
   workflow <- readLines(file.path("..", "..", ".github", "workflows", "dl-preprocessing.yml"))
-  expect_true(any(grepl("Rscript R/dl-preprocessing-run.R -f", workflow, fixed = TRUE)))
+  expect_true(any(grepl("Rscript R/workflow/dl-preprocessing-run.R -f", workflow, fixed = TRUE)))
 })

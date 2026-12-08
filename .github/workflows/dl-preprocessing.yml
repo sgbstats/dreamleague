@@ -57,4 +57,4 @@ jobs:
             any::testthat
 
       - name: Run preprocessing and publish
-        run: Rscript R/dl-preprocessing-run.R -f
+        run: Rscript R/workflow/dl-preprocessing-run.R -f
