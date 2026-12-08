@@ -99,6 +99,68 @@ does not list exactly 92 clubs.
   `WENGERBOYS_DRY_RUN=true` and optionally `WENGERBOYS_SCOUT_LIMIT=40`, then run
   `Rscript R/workflow/wengerboys-weekly.R`.
 
+### Never-signed scouting report
+
+Run `Rscript analysis/never-signed-report.R` from the repository root to print a
+starting XI and a bench with one player per position. Outfield players are
+excluded if recorded on a team in either league at any time during the season.
+Goalkeepers represent clubs currently available in Didsbury, excluding
+Huddersfield, and are ranked by fewest goals conceded.
+
+The script uses the same Soccerbase season, competitions, player IDs, and
+goals/appearances ranking as the Wenger Boys report. It scans every candidate
+and can take a while. It requires `SUPABASE_API_KEY`, or set
+`WENGERBOYS_BUNDLE_PATH` to an existing data bundle. Set
+`WENGERBOYS_SEASON_ID` when using a different Soccerbase season and update
+`data/ids.RDa` and `data/league92_clubs.csv` for that season. The report
+depends on the completeness and freshness of those files and the bundle.
+
+### Didsbury scoring records
+
+Run `Rscript analysis/didsbury-records.R` from the repository root to regenerate
+`analysis/didsbury-records.csv`. The script compares rolling seven-day and
+Friday-to-Monday periods for net score, goals scored, goals conceded and
+different scorers. It lists all ties and counts each scorer once per team and
+period. For each metric and team, overlapping seven-day ties retain only the
+earliest period. It applies the existing purchase-exclusive and sale-inclusive
+transfer dates.
+
+The script prints player and goalkeeper matching counts, date coverage and
+disagreements, and excludes periods it cannot verify. It uses historical
+workbooks, ID lists and Git snapshots, and scrapes Soccerbase to reconstruct
+daily scores. The current season requires `SUPABASE_API_KEY` or a local bundle
+specified by `WENGERBOYS_BUNDLE_PATH`. A full run may take a long time and
+requires network access. Records cover only the included dates, not necessarily
+every Didsbury season.
+
+### Didsbury appearance history
+
+`analysis/didsbury-appearances.csv` combines Didsbury-owned appearances from
+2020-21 onward. The 2019-20 main season and Mini League are excluded. Each row
+has `App = 1`, including scoreless appearances; goalkeepers represent club
+matches and have negative goals conceded in `SBgoals`. `roster_club` is the
+club named in the season workbook, not necessarily the player's club on the
+match date. Purchase dates are exclusive and sale dates inclusive.
+
+Run `Rscript analysis/didsbury-appearances.R <cache-directory> <bundle.RDa>`
+from the repository root to regenerate the CSV. Use a cache directory outside
+the repository. Optional additional arguments are reconstructed season RDS
+files containing `daily` and `coverage`; these are reused only when their
+verified intervals cover the entire requested period. The current season
+ends the day before the supplied bundle's update date. The initial export
+reuses the existing current-season data through 1 December 2026.
+
+Historical IDs in `analysis/didsbury-historical-ids.csv` supplement later-season
+mappings. New identities were checked against Soccerbase's historical own-team
+match links or dated career history, including duplicate names. The older
+workbook reader fixes three reversed player/club cells and the user-confirmed
+ROBS ROVERS transfer date of 30 December 2021. It does not invent ownership
+during gaps between recorded transfers. Missing IDs, invalid dates and failed
+pages stop the export rather than silently dropping players.
+`analysis/didsbury-appearance-coverage.csv` lists every ownership spell,
+including players with zero appearances during their spell.
+Both generated appearance CSVs are kept locally and excluded from version control.
+
 ## Didsbury auction team report
 
 Run `Rscript R/analysis/didsbury-auction-report.R` to create `auction-report/report.html`
