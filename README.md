@@ -129,6 +129,34 @@ specified by `WENGERBOYS_BUNDLE_PATH`. A full run may take a long time and
 requires network access. Records cover only the included dates, not necessarily
 every Didsbury season.
 
+### Didsbury appearance history
+
+`analysis/didsbury-appearances.csv` combines Didsbury-owned appearances from
+2020-21 onward. The 2019-20 main season and Mini League are excluded. Each row
+has `App = 1`, including scoreless appearances; goalkeepers represent club
+matches and have negative goals conceded in `SBgoals`. `roster_club` is the
+club named in the season workbook, not necessarily the player's club on the
+match date. Purchase dates are exclusive and sale dates inclusive.
+
+Run `Rscript analysis/didsbury-appearances.R <cache-directory> <bundle.RDa>`
+from the repository root to regenerate the CSV. Use a cache directory outside
+the repository. Optional additional arguments are reconstructed season RDS
+files containing `daily` and `coverage`; these are reused only when their
+verified intervals cover the entire requested period. The current season
+ends the day before the supplied bundle's update date. The initial export
+reuses the existing current-season data through 1 December 2026.
+
+Historical IDs in `analysis/didsbury-historical-ids.csv` supplement later-season
+mappings. New identities were checked against Soccerbase's historical own-team
+match links or dated career history, including duplicate names. The older
+workbook reader fixes three reversed player/club cells and the user-confirmed
+ROBS ROVERS transfer date of 30 December 2021. It does not invent ownership
+during gaps between recorded transfers. Missing IDs, invalid dates and failed
+pages stop the export rather than silently dropping players.
+`analysis/didsbury-appearance-coverage.csv` lists every ownership spell,
+including players with zero appearances during their spell.
+Both generated appearance CSVs are kept locally and excluded from version control.
+
 ## Didsbury auction team report
 
 Run `Rscript R/didsbury-auction-report.R` to create `auction-report/report.html`
