@@ -1,5 +1,9 @@
 # dreamleague
 
+R scripts are grouped by purpose: `R/workflow/` contains data-processing and
+scheduled workflow scripts; `R/analysis/` contains reports, benchmarks, and
+one-off analysis, with historical scripts kept in `R/analysis/old/`.
+
 ## Runtime configuration
 
 The Diagnostics tab can manually run `.github/workflows/dl-preprocessing.yml`
@@ -29,7 +33,7 @@ source and retrieval time in UTC. No credentials, configuration, local
 workbooks or other files are included.
 
 Scheduled and manual preprocessing actions run
-`Rscript R/dl-preprocessing-run.R -f`. Normal preprocessing always downloads
+`Rscript R/workflow/dl-preprocessing-run.R -f`. Normal preprocessing always downloads
 both XLSX inputs from Google Drive, regardless of local timestamps, and fails
 before processing or publication if either download fails. `-f`/`--force` is
 retained as an explicit remote-only flag; local files are never a fallback.
@@ -38,7 +42,7 @@ For each workbook, discovery includes numbered copies such as
 matching file is selected across the original and all numbered copies, not
 just when the original filename is absent.
 For testing with checked-out workbooks, run
-`Rscript R/dl-preprocessing-run.R --local-test`. This explicit mode uses local
+`Rscript R/workflow/dl-preprocessing-run.R --local-test`. This explicit mode uses local
 XLSX inputs and does not publish to Supabase or Google Drive. It cannot be
 combined with `-f` or used in GitHub Actions. The file-check diagnostic script
 also requires remote XLSX by default and accepts `--local-test` for testing.
@@ -47,7 +51,7 @@ Local testing still runs the Soccerbase processing steps.
 ## Wenger Boys weekly report
 
 `.github/workflows/wengerboys-weekly.yml` runs every Thursday at 01:00 UTC
-(and on demand via **Run workflow**). `R/wengerboys-weekly.R` reads the
+(and on demand via **Run workflow**). `R/workflow/wengerboys-weekly.R` reads the
 current Wenger Boys squad from the Supabase data bundle, scrapes Soccerbase for
 the previous 7 days (goals, games, minutes, unused substitute / not in squad),
 flags club moves (a note when the Soccerbase club does not fuzzy-match the club in the DreamLeague spreadsheet, and a red warning whenever the club is outside the 92), picks the best available 2 defenders, 3 midfielders and
@@ -93,7 +97,7 @@ does not list exactly 92 clubs.
   candidate once, so the run takes a while.
 - Local test: set `WENGERBOYS_BUNDLE_PATH` (local data bundle),
   `WENGERBOYS_DRY_RUN=true` and optionally `WENGERBOYS_SCOUT_LIMIT=40`, then run
-  `Rscript R/wengerboys-weekly.R`.
+  `Rscript R/workflow/wengerboys-weekly.R`.
 
 ### Never-signed scouting report
 
@@ -129,9 +133,37 @@ specified by `WENGERBOYS_BUNDLE_PATH`. A full run may take a long time and
 requires network access. Records cover only the included dates, not necessarily
 every Didsbury season.
 
+### Didsbury appearance history
+
+`analysis/didsbury-appearances.csv` combines Didsbury-owned appearances from
+2020-21 onward. The 2019-20 main season and Mini League are excluded. Each row
+has `App = 1`, including scoreless appearances; goalkeepers represent club
+matches and have negative goals conceded in `SBgoals`. `roster_club` is the
+club named in the season workbook, not necessarily the player's club on the
+match date. Purchase dates are exclusive and sale dates inclusive.
+
+Run `Rscript analysis/didsbury-appearances.R <cache-directory> <bundle.RDa>`
+from the repository root to regenerate the CSV. Use a cache directory outside
+the repository. Optional additional arguments are reconstructed season RDS
+files containing `daily` and `coverage`; these are reused only when their
+verified intervals cover the entire requested period. The current season
+ends the day before the supplied bundle's update date. The initial export
+reuses the existing current-season data through 1 December 2026.
+
+Historical IDs in `analysis/didsbury-historical-ids.csv` supplement later-season
+mappings. New identities were checked against Soccerbase's historical own-team
+match links or dated career history, including duplicate names. The older
+workbook reader fixes three reversed player/club cells and the user-confirmed
+ROBS ROVERS transfer date of 30 December 2021. It does not invent ownership
+during gaps between recorded transfers. Missing IDs, invalid dates and failed
+pages stop the export rather than silently dropping players.
+`analysis/didsbury-appearance-coverage.csv` lists every ownership spell,
+including players with zero appearances during their spell.
+Both generated appearance CSVs are kept locally and excluded from version control.
+
 ## Didsbury auction team report
 
-Run `Rscript R/didsbury-auction-report.R` to create `auction-report/report.html`
+Run `Rscript R/analysis/didsbury-auction-report.R` to create `auction-report/report.html`
 and `auction-report/team.csv` for the highest-scoring team that fits the £100
 budget: 1 goalkeeper, 2 defenders, 3 midfielders and 5 forwards. Only Didsbury
 players with a numeric auction cost are eligible; transfer rows are excluded.
@@ -181,7 +213,7 @@ run no R test sets, but **Run R tests** still reports success for branch protect
 Within the filename prefixes, tests are registered with finer area tags in
 `test_area_filters`: `app`, `pipeline` (data processing), `wengerboys`, `storage`,
 `benchmarks`, and `ci`. CI combines only affected areas, including consumers of
-shared helpers; for example, `R/wengerboys-lib.R` runs `wengerboys`, not the
+shared helpers; for example, `R/workflow/wengerboys-lib.R` runs `wengerboys`, not the
 rest of the pipeline suite. New test files must match a registered area.
 Run areas locally with `DREAMLEAGUE_TEST_SET=wengerboys Rscript tests/testthat.R`,
 or a comma-separated union such as `app,storage`; `all` remains the default.

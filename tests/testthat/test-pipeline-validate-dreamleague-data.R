@@ -1,4 +1,4 @@
-source(file.path("..", "..", "R", "validate-dreamleague-data.R"))
+source(file.path("..", "..", "R", "workflow", "validate-dreamleague-data.R"))
 
 bundle_under_test <- getOption("dreamleague.test_bundle", NULL)
 
@@ -145,6 +145,18 @@ test_that("BFL R1 starts on 18 September 2026", {
 
   expect_gt(nrow(bfl_r1), 0)
   expect_true(all(bfl_r1$date == "18/09/2026"))
+})
+
+test_that("BFL QF replay is recorded for Kings XI v Creme D'AdvoCAAT", {
+  qf_replay <- read.csv(testthat::test_path("..", "..", "data", "cupties.csv")) |>
+    dplyr::filter(comp == "bfl", round == "QF Replay")
+  qf <- read.csv(testthat::test_path("..", "..", "data", "cupties.csv")) |>
+    dplyr::filter(comp == "bfl", round == "QF")
+
+  expect_equal(nrow(qf_replay), 1)
+  expect_equal(qf_replay$team1[[1]], "KING'S XI")
+  expect_true(qf_replay$team2[[1]] %in% qf$team2)
+  expect_equal(qf_replay$date[[1]], "27/11/2026")
 })
 
 test_that("preprocessing bundle passes validation when provided", {

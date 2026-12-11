@@ -1,5 +1,5 @@
-source("R/wengerboys-lib.R")
-source("R/supabase-storage.R")
+source("R/workflow/wengerboys-lib.R")
+source("R/workflow/supabase-storage.R")
 
 wb_roster <- function(dl, team_name, today) {
   roster <- dl |>

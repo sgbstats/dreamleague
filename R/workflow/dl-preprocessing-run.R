@@ -16,10 +16,10 @@ if (local_test && (force_pull || identical(Sys.getenv("GITHUB_ACTIONS"), "true")
   stop("--local-test is for offline testing only, not --force or GitHub Actions.", call. = FALSE)
 }
 
-source("R/dl-file-pull.R")
-source("R/dl-preprocessing-fast.R")
-source("R/validate-dreamleague-data.R")
-source("R/supabase-storage.R")
+source("R/workflow/dl-file-pull.R")
+source("R/workflow/dl-preprocessing-fast.R")
+source("R/workflow/validate-dreamleague-data.R")
+source("R/workflow/supabase-storage.R")
 
 source("dreamleague/google-credentials.R")
 credentials_path <- if (local_test) {

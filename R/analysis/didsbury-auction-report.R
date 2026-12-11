@@ -3,8 +3,8 @@ suppressPackageStartupMessages({
   library(stringr)
 })
 
-sys.source("R/wengerboys-lib.R", envir = environment())
-sys.source("R/supabase-storage.R", envir = environment())
+sys.source("R/workflow/wengerboys-lib.R", envir = environment())
+sys.source("R/workflow/supabase-storage.R", envir = environment())
 
 didsbury_auction_quotas <- c(
   GOALKEEPER = 1L,
