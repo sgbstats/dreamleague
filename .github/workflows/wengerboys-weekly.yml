@@ -59,7 +59,7 @@ jobs:
             any::future
 
       - name: Build and send report
-        run: Rscript R/wengerboys-weekly.R
+        run: Rscript R/workflow/wengerboys-weekly.R
 
       - name: Upload dry-run output
         if: ${{ inputs.dry_run }}

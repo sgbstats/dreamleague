@@ -454,6 +454,11 @@ dr_fetch_matches <- function(id, goalkeeper, year, cutoff) {
   response <- httr::GET(url, httr::user_agent("Mozilla/5.0"), httr::timeout(30))
   if (httr::http_error(response)) stop("Soccerbase HTTP ", httr::status_code(response))
   page <- xml2::read_html(httr::content(response, as = "text", encoding = "UTF-8"))
+  dr_parse_matches(page, id, goalkeeper, year, cutoff)
+}
+
+dr_parse_matches <- function(page, id, goalkeeper, year, cutoff) {
+  season_id <- year - 1867L
   title <- rvest::html_text2(rvest::html_element(page, "title"))
   if (!goalkeeper && !grepl(paste0("Season ", year, "/", year + 1L), title, fixed = TRUE))
     stop("Soccerbase did not confirm requested season")

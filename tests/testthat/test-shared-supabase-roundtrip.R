@@ -1,5 +1,5 @@
 repo_root <- normalizePath(file.path("..", ".."))
-upload_file <- file.path(repo_root, "R", "supabase-storage.R")
+upload_file <- file.path(repo_root, "R", "workflow", "supabase-storage.R")
 app_file <- file.path(repo_root, "dreamleague", "app.R")
 app_storage_file <- file.path(repo_root, "dreamleague", "supabase-storage.R")
 bundle_objects <- c("dl", "daily", "time", "cupties")

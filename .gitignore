@@ -60,3 +60,7 @@ agents.md
 *.drivetime
 
 wengerboys-output/
+
+# Generated Didsbury appearance exports
+/analysis/didsbury-appearances.csv
+/analysis/didsbury-appearance-coverage.csv
