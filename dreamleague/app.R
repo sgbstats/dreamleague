@@ -1059,8 +1059,19 @@ server <- function(input, output, session) {
         team_name <- table_data_unformatted$team[index]
 
         if (is.na(player_name)) {
+          club_name <- team_data$club[index]
+          bought_date <- team_data$bought2[index]
+          sold_date <- team_data$sold2[index]
           scoring_history <- daily |>
-            filter(team == team_name, SBgoals != 0, position == "GOALKEEPER") |>
+            filter(
+              league == input$league_teams,
+              team == team_name,
+              club == club_name,
+              position == "GOALKEEPER",
+              Date > bought_date,
+              Date <= sold_date,
+              SBgoals != 0
+            ) |>
             select(date = Date, goals = SBgoals) |>
             arrange(desc(date))
         } else {
